@@ -45,3 +45,38 @@ POST /api/payments/webhook
 POST /api/support/ask
 GET /docs
 GET /health
+
+## Setup
+npm install
+npm start
+Server runs on http://localhost:3000
+
+## Environment
+Copy .env.example to .env
+PORT=3000
+JWT_SECRET=change_me
+WEBHOOK_SECRET=whsec_aiopen_r2_test
+OFFER_TTL_MS=30000
+
+## Test Logins
+No fixed passwords. Create test actors and get JWT tokens:
+POST /api/eval/actors
+Body: {"role":"customer","name":"Test Customer"}
+Roles: customer, restaurant, rider, admin
+Use returned token as: Authorization: Bearer <token>
+
+## Feature Status
+- Auth and roles: Done
+- Order state machine: Done
+- Idempotency: Done
+- Dispatch with offer expiry: Done
+- Rider location and offline sweep: Done
+- SSE live tracking and ETA: Done
+- Payment webhook: Done
+- Support API: Done
+- Rate limiting: Done
+
+## AI Usage Log
+- Used AI to plan architecture and generate initial Express boilerplate.
+- Used AI to debug npm/PowerShell setup and Render deployment.
+- All endpoints manually tested via /health and /docs before submission.
